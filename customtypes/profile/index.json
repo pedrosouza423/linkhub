@@ -1,0 +1,52 @@
+{
+  "id": "profile",
+  "label": "Profile",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "avatar": {
+        "type": "Image",
+        "config": { "label": "Avatar", "constraint": {}, "thumbnails": [] }
+      },
+      "links": {
+        "type": "Group",
+        "config": {
+          "label": "Links",
+          "repeat": true,
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": { "label": "Label", "placeholder": "Meu portfólio" }
+            },
+            "url": {
+              "type": "Link",
+              "config": { "label": "URL", "select": null, "allowTargetBlank": true }
+            }
+          }
+        }
+      },
+      "socials": {
+        "type": "Group",
+        "config": {
+          "label": "Redes sociais",
+          "repeat": true,
+          "fields": {
+            "platform": {
+              "type": "Select",
+              "config": {
+                "label": "Rede",
+                "options": ["twitter", "twitch", "github", "facebook", "instagram", "youtube", "linkedin", "whatsapp", "tiktok"],
+                "default_value": "twitter"
+              }
+            },
+            "url": {
+              "type": "Link",
+              "config": { "label": "URL", "select": null, "allowTargetBlank": true }
+            }
+          }
+        }
+      }
+    }
+  }
+}
