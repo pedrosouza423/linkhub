@@ -1,5 +1,6 @@
 import * as prismic from "@prismicio/client";
 import { cacheLife, cacheTag } from "next/cache";
+import { mockProfile } from "./mock";
 
 export const SOCIAL_PLATFORMS = [
   "twitter",
@@ -23,22 +24,6 @@ export type Profile = {
 
 export const PROFILE_TAG = "prismic-profile";
 
-/** Conteúdo exibido enquanto o Prismic não estiver configurado. */
-const fallbackProfile: Profile = {
-  avatar: { url: "/avatar.svg", alt: "Avatar" },
-  links: [
-    { label: "Meu portfólio", url: "https://github.com" },
-    { label: "Meu blog", url: "https://github.com" },
-    { label: "Meu canal no YouTube", url: "https://youtube.com" },
-  ],
-  socials: [
-    { platform: "github", url: "https://github.com" },
-    { platform: "linkedin", url: "https://linkedin.com" },
-    { platform: "instagram", url: "https://instagram.com" },
-    { platform: "twitter", url: "https://twitter.com" },
-  ],
-};
-
 type ProfileData = {
   avatar?: { url?: string | null; alt?: string | null };
   links?: { label?: string | null; url?: prismic.LinkField }[];
@@ -55,7 +40,7 @@ export async function getProfile(): Promise<Profile> {
   cacheTag(PROFILE_TAG);
 
   const repository = process.env.PRISMIC_REPOSITORY_NAME;
-  if (!repository) return fallbackProfile;
+  if (!repository) return mockProfile;
 
   try {
     const client = prismic.createClient(repository, {
@@ -66,7 +51,7 @@ export async function getProfile(): Promise<Profile> {
 
     return {
       avatar: {
-        url: data.avatar?.url ?? fallbackProfile.avatar.url,
+        url: data.avatar?.url ?? mockProfile.avatar.url,
         alt: data.avatar?.alt ?? "Avatar",
       },
       links: (data.links ?? []).flatMap((item) => {
@@ -82,6 +67,6 @@ export async function getProfile(): Promise<Profile> {
     };
   } catch (error) {
     console.error("Falha ao buscar conteúdo no Prismic", error);
-    return fallbackProfile;
+    return mockProfile;
   }
 }

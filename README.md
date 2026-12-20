@@ -10,7 +10,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Sem `PRISMIC_REPOSITORY_NAME`, o site mostra conteúdo de exemplo.
+Sem `PRISMIC_REPOSITORY_NAME`, o site usa os dados de exemplo de [lib/mock.ts](lib/mock.ts).
 
 ## Configurando o Prismic
 
